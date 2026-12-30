@@ -54,7 +54,7 @@ Pide diez clips y obtienes diez estilos sin especificar nada: **12 fuentes, 8 pa
 
 ## Instalación
 
-**Necesitas** [Claude Code](https://claude.com/claude-code). El instalador se ocupa de Node.js 20+, Python 3.10+ y FFmpeg con libass (en Windows con `winget`; en macOS y Linux te indica el comando). Calcula ≈1 GB de descarga.
+**Necesitas** [Claude Code](https://claude.com/claude-code). El instalador se ocupa de Node.js 20+, Python 3.10+ y FFmpeg con libass (con `winget` en Windows, Homebrew en macOS y apt en Linux; si necesita permisos de administrador te muestra el comando). Calcula ≈1 GB de descarga.
 
 ### La forma fácil
 
@@ -111,7 +111,7 @@ workspace/   intermedios              output/   clips terminados
 ## Probado y sin probar
 
 - **Probado:** desarrollado en Windows 11; la instalación desde el zip, el autodiagnóstico y un render completo corren en CI en **macOS (Apple Silicon)** y **Ubuntu**.
-- **Sin probar:** Mac con Intel, videos de varias horas, pódcast con cámaras alternas.
+- **Sin probar:** Mac con Intel, videos de varias horas, pódcast con cámaras alternas. La detección de la cámara del streamer ha visto pocos streams de juego reales; si falla, indica la zona con `--facecam x,y,ancho,alto`.
 - **Velocidad con CPU de 8 hilos:** transcribir ≈ 0,15× la duración del video (monólogo en inglés); renderizar ≈ 2-3 minutos por minuto de clip con la variedad de estilos.
 - YouTube puede pedir «confirma que no eres un bot» tras muchas peticiones. La herramienta no lo esquiva: espera, usa tus propias cookies (decisión tuya) o pasa un archivo local.
 - Con varias personas en pantalla, la detección de quién habla no siempre está segura; en ese caso muestra la escena completa.

@@ -57,7 +57,7 @@ Prefer one fixed brand style? Turn it off in your profile or render with `--no-v
 
 ## Quick start
 
-**You need** [Claude Code](https://claude.com/claude-code). The installer takes care of Node.js 20+, Python 3.10+ and FFmpeg with libass (on Windows through `winget`; on macOS and Linux it tells you the command). Expect about 1 GB of downloads.
+**You need** [Claude Code](https://claude.com/claude-code). The installer takes care of Node.js 20+, Python 3.10+ and FFmpeg with libass (through `winget` on Windows, Homebrew on macOS and apt on Linux; if it needs administrator rights it shows you the command). Expect about 1 GB of downloads.
 
 ### The easy way
 
@@ -116,7 +116,7 @@ workspace/   intermediates            output/   finished clips
 ## Tested, and not yet
 
 - **Tested:** developed on Windows 11; installation from the zip, self-test and a full render run in CI on **macOS (Apple Silicon)** and **Ubuntu**.
-- **Not tested:** Intel Macs, videos several hours long, alternating-camera podcasts.
+- **Not tested:** Intel Macs, videos several hours long, alternating-camera podcasts. Facecam detection has seen few real gameplay streams; if it misses, set the area with `--facecam x,y,w,h`.
 - **Speed on an 8-thread CPU:** transcription ≈ 0.15× the video length (English monologue); rendering ≈ 2–3 minutes per minute of clip with style variety.
 - YouTube may ask to "confirm you're not a bot" after many requests. The tool does not work around it: wait, use your own cookies (your call) or pass a local file.
 - With several people on screen, speaker detection is not always sure; it then shows the whole scene.
