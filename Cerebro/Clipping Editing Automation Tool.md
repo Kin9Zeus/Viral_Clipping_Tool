@@ -33,7 +33,7 @@ Cada persona define su estilo una sola vez en la primera sesión (`/estilo`, ver
 | Memoria | Obsidian + hooks | [[D-0001 Obsidian como cerebro del proyecto]] |
 
 ## Instalación y distribución
-Ver [[D-0009 Distribución por zip con instalador en un paso]] y [[Portabilidad a macOS y Linux qué se revisó y qué no se probó]].
+Ver [[D-0013 Repositorio público sin modelos ni bitácora versionados]], [[D-0009 Distribución por zip con instalador en un paso]] y [[Portabilidad a macOS y Linux qué se revisó y qué no se probó]].
 
 ## Comandos
 ```bash
