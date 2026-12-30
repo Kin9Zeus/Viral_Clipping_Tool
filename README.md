@@ -1,65 +1,136 @@
-# Clipping Editing Automation Tool
+<div align="center">
 
-Convierte un link de YouTube (video largo o corto) en **clips verticales 9:16 listos para YouTube Shorts y TikTok**: busca los momentos más virales, los corta, reencuadra al hablante (o, en un stream con juego, muestra el juego arriba y la cámara abajo), subtitula con animación, normaliza el audio y deja el título, la descripción y los hashtags listos para pegar. Se maneja desde [Claude Code](https://claude.com/claude-code): **Claude elige los momentos**; el motor local hace el resto, sin claves de API.
+<img src="docs/media/banner-en.svg" alt="Viral Clipping Tool: one long video in, vertical clips out" width="100%">
 
+[![CI](https://github.com/Kin9Zeus/Viral_Clipping_Tool/actions/workflows/install-test.yml/badge.svg?branch=main)](https://github.com/Kin9Zeus/Viral_Clipping_Tool/actions/workflows/install-test.yml)
+[![Release](https://img.shields.io/github/v/release/Kin9Zeus/Viral_Clipping_Tool?color=EFFF00&labelColor=050505)](https://github.com/Kin9Zeus/Viral_Clipping_Tool/releases/latest)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-00FFF9?labelColor=050505)
+![Python](https://img.shields.io/badge/python-3.10%2B-00FFF9?labelColor=050505)
+![Node](https://img.shields.io/badge/node-20%2B-00FFF9?labelColor=050505)
+[![License](https://img.shields.io/badge/license-personal%20use-FF00C1?labelColor=050505)](LICENSE)
+
+**English** · [Español](README.es.md)
+
+</div>
+
+Paste a YouTube link (or point it at a video file) and get **vertical 9:16 clips for YouTube Shorts and TikTok**: the strongest moments, cut on sentence boundaries, reframed, captioned with animation, loudness-normalized, with title, description and hashtags ready to paste.
+
+It runs inside [Claude Code](https://claude.com/claude-code): **Claude picks the moments**, a local engine does everything else. No extra API keys, no render farm, no GPU required.
+
+> [!NOTE]
+> The interface (setup questions, messages and project notes) is in **Spanish**. Captions, titles and descriptions follow the language of the video.
+
+<div align="center">
+<img src="docs/media/demo-en.webp" alt="Three clips rendered by the engine: animated captions with emoji, a highlight that follows a moving object, and gameplay stacked over a facecam" width="100%">
+<br>
+<sub>Real engine output. The footage is synthetic, drawn for this demo.</sub>
+</div>
+
+## What it does
+
+| | |
+| --- | --- |
+| 🎯 **Finds the moments** | Scores windows using YouTube's "most replayed" heatmap (when available), audio energy, speech rate, hook strength and sentence endings. Claude then reads the transcript and chooses. |
+| 🎥 **Frames them** | Face tracking with a virtual camera, active-speaker detection when several people share the shot, and a blurred full-scene fallback when it is not sure. |
+| 🎮 **Handles streams** | Detects a streamer's facecam over gameplay and stacks **game on top, camera below**. |
+| 💬 **Captions them** | Word-by-word animated captions, hook title, progress bar, color emoji on the words that matter. |
+| 🔦 **Points at things** | Circles, spotlights or arrows that **follow** what is being talked about. |
+| 🔊 **Adds accents** | 13 short sound effects, synthesized by the engine, placed where the clip calls for them. |
+| 🔍 **Checks itself** | Every clip is inspected for black or frozen frames, silent starts, loudness and hidden faces, and gets a contact sheet. |
+
+## Every clip looks different
+
+Ask for ten clips and you get ten looks, without specifying anything: **12 fonts, 8 palettes, 7 caption animations, 5 hook styles**, plus color grades, intros, emphasis effects and highlight markers. The choice is repeatable, so re-rendering clip 3 gives the same clip 3.
+
+<img src="docs/media/styles.webp" alt="The same moment rendered six times, each with a different font, color and hook style" width="100%">
+
+Prefer one fixed brand style? Turn it off in your profile or render with `--no-variety`. Six caption presets are built in: `pop`, `karaoke`, `clean`, `box`, `neon`, `comic`.
+
+## How it works
+
+<img src="docs/media/pipeline-en.svg" alt="Link, download, transcribe, pick, render, MP4 9:16" width="100%">
+
+1. **Download** with yt-dlp, or adopt a local file.
+2. **Transcribe** locally with faster-whisper, word by word.
+3. **Pick**: Claude reads the transcript and selects clips by sentence number, so cuts never land mid-idea and timestamps are never invented.
+4. **Render** with FFmpeg + libass to 1080×1920, then review.
+
+## Quick start
+
+**You need** [Claude Code](https://claude.com/claude-code). The installer takes care of Node.js 20+, Python 3.10+ and FFmpeg with libass (on Windows through `winget`; on macOS and Linux it tells you the command). Expect about 1 GB of downloads.
+
+### The easy way
+
+Download `ViralClippingTool.zip` from the [latest release](https://github.com/Kin9Zeus/Viral_Clipping_Tool/releases/latest), open Claude Code and say:
+
+```text
+Instala esto. Descomprime este zip, lee el archivo INSTALL.md y sigue sus pasos: /path/to/ViralClippingTool.zip
 ```
-link  →  descarga  →  transcripción por palabra  →  candidatos  →  Claude elige  →  corte + cámara + subtítulos  →  MP4 1080×1920
-```
 
-## Requisitos
-- **Windows, macOS o Linux**. Desarrollado y probado en Windows 11; la instalación desde el zip se probó de punta a punta en Windows y, por CI, en **macOS (Apple Silicon)** y Ubuntu. En Mac se instala `ffmpeg-full` (el `ffmpeg` de Homebrew no trae subtítulos). No probado: Mac con Intel.
-- **Node.js 20+** (lanzador, hooks y runtime JS que YouTube exige a yt-dlp), **Python 3.10+**, **FFmpeg con libass** (en Windows lo instala `winget`; en macOS/Linux el instalador te indica el comando).
-- GPU no necesaria. Con CPU de 8 hilos: transcribir ≈ 0,15× la duración del video y renderizar ≈ 1× la duración del clip.
+*("Install this. Unzip it, read INSTALL.md and follow its steps.")*
 
-## Instalación
-**La forma más fácil:** abre Claude Code y dile *«instala esto»* junto con el `.zip` del proyecto: seguirá [`INSTALL.md`](INSTALL.md) (descomprime, instala lo que falte y verifica). Para generar el zip: `node scripts/make-zip.mjs`.
+### From the repository
 
-**A mano:**
 ```bash
-bash install.sh                                              # macOS / Linux
-powershell -ExecutionPolicy Bypass -File install.ps1         # Windows
-```
-Instalan lo que falte (Node 20+, Python 3.10+, FFmpeg con libass) y ejecutan `node scripts/setup.mjs`, que crea `.venv`, instala `engine/requirements.txt`, descarga y verifica por hash los modelos (caras y hablante activo) y corre `clipper doctor`. macOS necesita [Homebrew](https://brew.sh).
-
-**Actualizar** una instalación hecha con el zip: descomprime el zip nuevo aparte y ejecuta `node <zip nuevo>/scripts/update.mjs --target <carpeta instalada>` (`--dry-run` para simular). Conserva `perfiles/`, `workspace/`, `output/`, `.venv/` y tus notas; los pasos para Claude Code están en `INSTALL.md`.
-
-## Uso
-1. Abre esta carpeta con **Claude Code**. En tu **primera sesión** te hará preguntas de estilo (subtítulos, encuadre, animaciones, qué es «viral» para ti…) y guardará tu perfil en `perfiles/`.
-2. Pásale un link: `/clip https://www.youtube.com/watch?v=…` (o pega el link sin más).
-3. Recoge los MP4 en `output/<video>/`: `NN-título.mp4`, portada `.jpg` y `.txt` con título/descripción/hashtags por plataforma. **La herramienta no sube nada**: eso lo decides tú.
-
-Comandos útiles (también los usa Claude): `node scripts/clipper.mjs doctor | status | fetch <url> | render <job> | preview-styles | profile list|use|show | selftest | update-ytdlp`.
-
-**Calidad automática:** cada clip se revisa al terminar (negro, imagen congelada, silencio al inicio, sonoridad, cara visible o tapada) y deja una hoja de contacto en `workspace/<job>/clips/NN/contacto.jpg`; las barras negras del video original se recortan solas y, si el recorte pierde la cara, el clip vuelve a la escena completa. `selftest` repite todo esto con videos sintéticos para comprobar una instalación.
-
-## Estilo por persona
-Cada persona o canal tiene su `perfiles/<nombre>.yaml`; todo clip lo respeta. Seis estilos de subtítulo (`pop`, `karaoke`, `clean`, `box`, `neon`, `comic`), color de resalte, posición dentro de la zona segura de Shorts/TikTok, seguimiento del hablante o fondo desenfocado, zoom (sin/sutil/dinámico), compresión de pausas, gancho en pantalla, barra de progreso, @handle, normalización a −14 LUFS, música de fondo opcional. Ejemplo comentado: `perfiles/ejemplo.example.yaml`. `node scripts/clipper.mjs preview-styles` genera una hoja con los seis estilos.
-
-## Cómo elige los momentos
-1. El motor puntúa ventanas de 20-60 s con: **heatmap «más reproducido» de YouTube** (si el video lo tiene), energía de audio, ritmo de habla, fuerza del gancho y cierre de frase.
-2. Claude lee la transcripción (completa si el video es corto, solo los candidatos si es largo) y decide con una rúbrica de viralidad y tus criterios; cada corte se indica por número de frase, así nunca se corta a media idea ni se inventan tiempos.
-3. Con tus métricas reales (`/clip-aprender`) el criterio se afina con el tiempo.
-
-## Cerebro (Obsidian)
-La carpeta es también un **vault de Obsidian**: `Cerebro/` guarda decisiones, lecciones, perfiles y una nota por cada video y clip procesado, enlazadas como un grafo. Claude lo consulta al iniciar cada sesión (con un resumen compacto que ahorra tokens) y lo nutre solo; ver `Cerebro/Cómo funciona el cerebro.md`. Las skills de Obsidian ([obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)) se instalan como plugin del proyecto.
-
-## Estructura
-```
-engine/      motor Python (clipper): descarga, transcripción, análisis, reencuadre, subtítulos, render, notas
-scripts/     clipper.mjs (lanzador) y setup.mjs (instalación)
-assets/      fuentes OFL y modelo de caras YuNet
-perfiles/    un YAML por persona (no se versiona)
-workspace/   intermedios por video (borrable)       output/   clips finales
-Cerebro/     vault de Obsidian                      .claude/  skills, reglas y hooks de Claude Code
+git clone https://github.com/Kin9Zeus/Viral_Clipping_Tool.git
+cd Viral_Clipping_Tool
+bash install.sh                                            # macOS / Linux
+powershell -ExecutionPolicy Bypass -File install.ps1       # Windows
 ```
 
-## Limitaciones conocidas
-- YouTube puede pedir iniciar sesión («confirm you're not a bot») si se hacen muchas peticiones seguidas; la herramienta no lo esquiva: espera, usa `download.cookies_from_browser` (decisión tuya) o pasa un archivo local.
-- Probado con un monólogo en primer plano (16 min, inglés) y con un panel de 4 personas en plano abierto. Con **varias personas a la vez** el motor decide quién habla con un detector audiovisual (LR-ASD, ONNX, CPU; ≈0,8× la duración del clip) y corta al hablante; si no está seguro muestra la escena completa sobre fondo desenfocado. **Sin probar:** podcast de cámaras alternas, español, macOS/Linux, videos de más de 1 h.
-- El render usa solo CPU/libx264. Con el driver NVIDIA 496 de la máquina de desarrollo ni CUDA 12 ni NVENC funcionan; con un driver ≥570 se habilitaría Whisper en GPU.
-- Sin emojis a color, transiciones ni B-roll (el motor es FFmpeg + libass a propósito; ver `Cerebro/Decisiones/D-0004…`).
-- La zona segura de subtítulos usa valores de diseño habituales, no verificados con capturas de las apps.
-- Respeta los derechos del contenido que descargues.
+The setup creates `.venv`, installs the dependencies, downloads the face, speaker and object models (pinned and verified by SHA-256) and runs a diagnosis. macOS needs [Homebrew](https://brew.sh).
 
-## Licencias de terceros
-Fuentes (Anton, Archivo Black, Bangers, Bebas Neue, Lilita One, Poppins): SIL Open Font License 1.1, vía google/fonts. Modelo YuNet (opencv_zoo): MIT. yt-dlp: Unlicense. faster-whisper: MIT. LR-ASD (detector de hablante activo, pesos en ONNX vía Hugging Face, revisión fijada): MIT según sus autores; **confirma la licencia de los datos de entrenamiento antes de uso comercial**. FFmpeg: se instala aparte con su propia licencia.
+## Use
+
+Open the folder with Claude Code. The first time, it asks a few questions about your style and saves them as your profile. After that:
+
+```text
+/clip https://www.youtube.com/watch?v=…
+```
+
+Your files land in `output/<video>/`: `NN-title.mp4`, a cover `.jpg` and a `.txt` with title, description and hashtags per platform. **Nothing is uploaded for you.**
+
+| Command | What it does |
+| --- | --- |
+| `node scripts/clipper.mjs doctor` | Checks the installation |
+| `node scripts/clipper.mjs selftest` | Renders synthetic videos and verifies the result |
+| `node scripts/clipper.mjs preview-styles` | Sheet with the caption presets |
+| `node scripts/clipper.mjs render <job> --clips 2,3` | Re-renders specific clips |
+| `node scripts/clipper.mjs update-ytdlp` | Updates the downloader when YouTube changes |
+
+**Updating:** if you installed from the zip, unzip the new one elsewhere and ask Claude Code to update following `INSTALL.md`; your profile, videos and notes are kept. If you cloned, `git pull` and run `node scripts/setup.mjs`.
+
+## It remembers
+
+The folder is also an [Obsidian](https://obsidian.md) vault. `Cerebro/` keeps design decisions, lessons learned and one note per video and clip processed. Record how your published clips performed (`/clip-aprender`) and the selection criteria adapt to them.
+
+```text
+engine/      Python engine: download, transcription, analysis, framing, captions, render
+scripts/     launcher, setup, updater, zip builder
+assets/      fonts, emoji (models are downloaded by setup)
+perfiles/    one style profile per person (never committed)
+Cerebro/     Obsidian vault
+workspace/   intermediates            output/   finished clips
+```
+
+## Tested, and not yet
+
+- **Tested:** developed on Windows 11; installation from the zip, self-test and a full render run in CI on **macOS (Apple Silicon)** and **Ubuntu**.
+- **Not tested:** Intel Macs, videos several hours long, alternating-camera podcasts.
+- **Speed on an 8-thread CPU:** transcription ≈ 0.15× the video length (English monologue); rendering ≈ 2–3 minutes per minute of clip with style variety.
+- YouTube may ask to "confirm you're not a bot" after many requests. The tool does not work around it: wait, use your own cookies (your call) or pass a local file.
+- With several people on screen, speaker detection is not always sure; it then shows the whole scene.
+
+## Responsible use
+
+Clip only content you own or are allowed to edit, and respect the terms of the platforms you download from and publish to. The video is processed on your machine; the **transcript** is read by Claude Code to choose the moments. A `cookies.txt` is a credential: it stays local and is never committed.
+
+## License
+
+© 2026 Devleck. **Free for personal use**: install it, use it for your own clips (monetized channels included) and adapt it for yourself. Selling it, redistributing it or building a product or service on it requires written permission. See [`LICENSE`](LICENSE). Third-party components keep their own licenses: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+Questions or permissions: **contact@devleck.com** · Security reports: [`SECURITY.md`](SECURITY.md)
+
+<div align="center">
+<sub>Built by <a href="https://devleck.com">Devleck</a></sub>
+</div>

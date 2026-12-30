@@ -1,6 +1,41 @@
-Copyright (c) 2026 Devleck. Todos los derechos reservados.
+Devleck Personal Use License
 
-Este software y su documentación son propiedad de Devleck. No se concede ninguna licencia de uso, copia,
-modificación ni distribución sin autorización expresa y por escrito de Devleck.
+Copyright (c) 2026 Devleck (Aleck Martinez). All rights reserved.
 
-Los componentes de terceros incluidos (fuentes, modelos) conservan sus propias licencias; ver README.md.
+This software, its documentation and its media ("the Software") are the property
+of Devleck. Permission is granted, free of charge, to any person to:
+
+  1. download, install and run the Software;
+  2. use it to produce clips from content that is theirs or that they are
+     allowed to edit, including for their own monetized channels;
+  3. modify their own copy for that same use.
+
+Without prior written permission from Devleck you may NOT:
+
+  - sell, rent, sublicense or redistribute the Software, modified or not;
+  - offer the Software, or anything derived from it, as a product or as a hosted
+    or paid service;
+  - use the Devleck name or logo to endorse or label your work.
+
+Viewing and forking this repository on GitHub, as allowed by GitHub's Terms of
+Service, grants no rights beyond those listed above.
+
+Third-party components keep their own licenses; see THIRD-PARTY-NOTICES.md.
+
+To request permission, contact contact@devleck.com.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------------
+
+Resumen en español (en caso de duda, prevalece el texto en inglés):
+
+Puede descargarla, instalarla, usarla para sus propios clips (también en canales
+monetizados) y modificar su copia para ese uso. No puede venderla,
+redistribuirla ni ofrecerla como producto o servicio sin permiso escrito de
+Devleck. Se entrega «tal cual», sin garantías.
