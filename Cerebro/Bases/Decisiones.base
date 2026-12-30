@@ -1,0 +1,38 @@
+filters:
+  and:
+    - 'tipo == "decision"'
+    - 'file.folder != "Cerebro/Plantillas"'
+properties:
+  note.estado:
+    displayName: Estado
+  note.resumen:
+    displayName: Resumen
+  note.creado:
+    displayName: Creada
+views:
+  - type: table
+    name: "Vigentes"
+    filters:
+      and:
+        - 'estado != "reemplazada"'
+        - 'estado != "descartada"'
+    sort:
+      - property: file.name
+        direction: DESC
+    order:
+      - file.name
+      - estado
+      - resumen
+      - creado
+  - type: table
+    name: "Por estado"
+    groupBy:
+      property: note.estado
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: DESC
+    order:
+      - file.name
+      - resumen
+      - creado

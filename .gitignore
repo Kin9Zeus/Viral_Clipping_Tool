@@ -1,0 +1,52 @@
+# Entornos y cachés
+.venv/
+.cache/
+__pycache__/
+*.pyc
+node_modules/
+
+# Medios y trabajo (videos de terceros: nunca al repositorio)
+workspace/
+output/
+
+# Datos personales de cada persona
+perfiles/*.yaml
+!perfiles/*.example.yaml
+perfiles/.activo
+perfiles/_bak/
+Cerebro/Bandeja/
+Cerebro/Videos/
+Cerebro/Clips/
+Cerebro/Perfiles/
+Cerebro/Adjuntos/
+
+# Secretos
+cookies*.txt
+*.cookies.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Estado local
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Zip de instalación generado
+/dist/
+/.actualizaciones/
+
+# Modelos: los descarga y verifica scripts/setup.mjs
+assets/models/
+
+# Estado y bitácora de cada persona (setup.mjs crea el estado desde scripts/template)
+Cerebro/Estado actual.md
+Cerebro/Sesiones/

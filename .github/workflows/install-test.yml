@@ -1,0 +1,122 @@
+name: CI
+
+# Reproduce lo que haría una persona: generar el zip, descomprimirlo, instalar y procesar un video de prueba.
+on:
+  push:
+    branches: [main, 'ci/**']
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-from-zip:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Entorno de partida
+        run: |
+          uname -a
+          node -v || true
+          python3 --version || true
+          ffmpeg -version 2>/dev/null | head -1 || echo "ffmpeg: no instalado"
+
+      - name: FFmpeg de partida y libass
+        run: |
+          which -a ffmpeg || true
+          ffmpeg -version | head -2 || true
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles) " || echo "SIN libass (filtros ass/subtitles)"
+          ffmpeg -version 2>/dev/null | grep configuration | tr ' ' '\n' | grep -E "libass|libfreetype|libfontconfig|enable-gpl" || true
+          if command -v brew >/dev/null; then brew list --versions ffmpeg libass ffmpeg-full 2>/dev/null || true; brew info ffmpeg 2>/dev/null | sed -n 1,12p; fi
+
+      - name: Prueba del actualizador (carpetas sintéticas)
+        run: node scripts/test-update.mjs
+
+      - name: Generar el zip como lo haría el autor
+        run: node scripts/make-zip.mjs "$RUNNER_TEMP/ViralClippingTool.zip"
+
+      - name: Descomprimir como lo haría un usuario
+        run: |
+          mkdir -p "$RUNNER_TEMP/instalacion"
+          unzip -q "$RUNNER_TEMP/ViralClippingTool.zip" -d "$RUNNER_TEMP/instalacion"
+          ls "$RUNNER_TEMP/instalacion/ViralClippingTool" | head -30
+          ls "$RUNNER_TEMP/instalacion/ViralClippingTool/Cerebro/Conocimiento" | grep -i "zona segura"
+
+      - name: Instalar (install.sh)
+        working-directory: ${{ runner.temp }}/instalacion/ViralClippingTool
+        run: bash install.sh
+
+      - name: Diagnóstico
+        working-directory: ${{ runner.temp }}/instalacion/ViralClippingTool
+        run: node scripts/clipper.mjs doctor
+
+      - name: Autodiagnóstico del render (videos sintéticos, revisión automática)
+        working-directory: ${{ runner.temp }}/instalacion/ViralClippingTool
+        env:
+          PYTHONUTF8: '1'
+        run: node scripts/clipper.mjs selftest
+
+      - name: Actualizar la instalación con el mismo zip (al día, restaurar lo borrado, respetar lo personal)
+        working-directory: ${{ runner.temp }}/instalacion/ViralClippingTool
+        run: |
+          set -e
+          NEW="$RUNNER_TEMP/zip-nuevo"; mkdir -p "$NEW"
+          unzip -q "$RUNNER_TEMP/ViralClippingTool.zip" -d "$NEW"
+          UPD="$NEW/ViralClippingTool/scripts/update.mjs"
+          node "$UPD" --target "$PWD" | tee upd1.log
+          grep -q "Ya tienes la última versión" upd1.log
+          echo "mis notas" >> "Cerebro/Estado actual.md"
+          echo "# mio" >> .claude/skills/clip/SKILL.md
+          rm engine/clipper/facecam.py
+          echo "x = 1" > engine/clipper/viejo.py
+          node "$UPD" --target "$PWD" --no-verify | tee upd2.log
+          test -f engine/clipper/facecam.py
+          test ! -f engine/clipper/viejo.py
+          grep -q "mis notas" "Cerebro/Estado actual.md"
+          grep -q "# mio" .claude/skills/clip/SKILL.md
+          node scripts/clipper.mjs doctor | grep "versión instalada"
+
+      - name: Voz sintética para el video de prueba
+        working-directory: ${{ runner.temp }}
+        run: |
+          TEXT="Welcome everyone. Today I want to tell you the one thing nobody teaches about building a great video channel. The secret is simple. Start every clip with a strong idea, keep it short, and finish with a clear payoff. People remember stories, not lists. So tell one story, tell it well, and then stop. That is how you keep your audience watching until the very end."
+          if [ "$(uname)" = "Darwin" ]; then
+            say -o speech.aiff "$TEXT $TEXT"
+            ffmpeg -loglevel error -y -i speech.aiff -ar 44100 speech.wav
+          else
+            sudo apt-get install -y -qq espeak-ng >/dev/null
+            espeak-ng -s 140 -w speech.wav "$TEXT $TEXT"
+          fi
+          ffmpeg -loglevel error -y -f lavfi -i "testsrc2=size=1280x720:rate=30" -i speech.wav -shortest \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac prueba.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 prueba.mp4
+
+      - name: Procesar el video de prueba (transcribir, elegir y renderizar)
+        working-directory: ${{ runner.temp }}/instalacion/ViralClippingTool
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          echo '{"persona":{"name":"ci","languages":["en"]},"output":{"clips_per_video":1,"clip_length":{"min":5,"target":15,"max":40}}}' \
+            | node scripts/clipper.mjs profile save ci --json -
+          node scripts/clipper.mjs fetch "$RUNNER_TEMP/prueba.mp4" | tee fetch.log
+          JOB="$(sed -n 's/^LISTO PARA SELECCIONAR · job: //p' fetch.log)"
+          node scripts/clipper.mjs render "$JOB" --auto 1
+          OUT="$(ls output/*/*.mp4 | head -1)"
+          SIZE="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$OUT")"
+          echo "Resultado: $OUT -> $SIZE"
+          test "$SIZE" = "1080x1920"

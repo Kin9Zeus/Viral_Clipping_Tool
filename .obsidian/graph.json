@@ -1,0 +1,93 @@
+{
+  "collapse-filter": true,
+  "search": "path:Cerebro -path:Cerebro/Plantillas",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:Cerebro/Decisiones",
+      "color": {
+        "a": 1,
+        "rgb": 16711873
+      }
+    },
+    {
+      "query": "path:Cerebro/Sesiones",
+      "color": {
+        "a": 1,
+        "rgb": 65529
+      }
+    },
+    {
+      "query": "path:Cerebro/Funcionalidades",
+      "color": {
+        "a": 1,
+        "rgb": 15728384
+      }
+    },
+    {
+      "query": "path:Cerebro/Conocimiento",
+      "color": {
+        "a": 1,
+        "rgb": 60022
+      }
+    },
+    {
+      "query": "path:Cerebro/Referencias",
+      "color": {
+        "a": 1,
+        "rgb": 10395294
+      }
+    },
+    {
+      "query": "path:Cerebro/Perfiles",
+      "color": {
+        "a": 1,
+        "rgb": 16766720
+      }
+    },
+    {
+      "query": "path:Cerebro/Videos",
+      "color": {
+        "a": 1,
+        "rgb": 5592575
+      }
+    },
+    {
+      "query": "path:Cerebro/Clips",
+      "color": {
+        "a": 1,
+        "rgb": 3394815
+      }
+    },
+    {
+      "query": "path:Cerebro/Bandeja",
+      "color": {
+        "a": 1,
+        "rgb": 16747008
+      }
+    },
+    {
+      "query": "file:Inicio OR file:\"Estado actual\" OR file:\"Clipping Editing Automation Tool\" OR file:\"Pipeline de clipping\"",
+      "color": {
+        "a": 1,
+        "rgb": 16777215
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": -0.5,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.9999999999999991,
+  "close": true
+}

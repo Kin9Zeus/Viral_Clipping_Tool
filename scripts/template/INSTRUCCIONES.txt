@@ -1,0 +1,52 @@
+INSTALAR VIRAL CLIPPING TOOL  (macOS, Windows o Linux)
+=======================================================
+
+Qué necesitas: Claude Code instalado y el archivo ViralClippingTool.zip en tu computador.
+
+1) Abre Claude Code (en cualquier carpeta).
+
+2) Copia y pega este mensaje, cambiando la ruta por la del zip (puedes arrastrar el archivo a la terminal
+   y se escribe solo):
+
+   Instala esto. Descomprime este zip, lee el archivo INSTALL.md que trae dentro y sigue sus pasos al pie de la
+   letra hasta que `node scripts/clipper.mjs doctor` salga bien: /RUTA/DEL/ViralClippingTool.zip
+
+3) Claude te irá pidiendo permiso para ejecutar comandos: acéptalos. Tarda unos 5-10 minutos y descarga ~1 GB.
+
+4) Cuando termine, abre Claude Code DENTRO de la carpeta que se instaló (Claude te dirá cuál) y escribe cualquier
+   cosa: te hará unas preguntas de estilo (subtítulos, encuadre, animaciones...) y listo. Después:
+
+      /clip https://www.youtube.com/watch?v=...        (o pásale un video descargado)
+
+SOLO EN MAC: si no tienes Homebrew, Claude se detendrá y te dará un comando que pide TU contraseña de Mac.
+Pégalo tú mismo en la app Terminal, espera a que termine, y dile a Claude "ya está" para que continúe.
+(En Mac se instala `ffmpeg-full`, que es la versión con subtítulos; tarda unos minutos más.)
+
+Si YouTube dice "Sign in to confirm you're not a bot": no es un fallo de la instalación. Espera unas horas, o
+descarga tú el video y pásaselo a Claude como archivo.
+
+
+ACTUALIZAR A UNA VERSIÓN NUEVA
+==============================
+
+Cuando recibas un ViralClippingTool.zip más nuevo, no hace falta reinstalar ni borrar nada.
+
+1) Abre Claude Code DENTRO de la carpeta de la herramienta (la que instalaste) y pega este mensaje, cambiando
+   solo la ruta del zip nuevo (puedes arrastrar el archivo a la terminal y se escribe solo):
+
+   Actualiza esta herramienta con el zip nuevo: /RUTA/DEL/ViralClippingTool.zip
+   Haz esto PRIMERO, antes que cualquier otra cosa, aunque el cerebro del proyecto pida un onboarding o una
+   instalación pendiente. Descomprime el zip en una carpeta temporal FUERA de esta carpeta, lee el INSTALL.md
+   del zip nuevo (no el de esta carpeta, que puede ser antiguo), sección «Actualizar», y sigue sus pasos para
+   actualizar esta carpeta: primero muéstrame qué cambiaría y luego aplícalo. No abras ningún archivo
+   cookies*.txt de perfiles. Termina con `node scripts/clipper.mjs doctor` y `node scripts/clipper.mjs selftest`.
+
+   (Si prefieres abrir Claude Code en otra carpeta, di también la ruta de la herramienta: «... para actualizar
+   mi instalación de /RUTA/DE/LA/HERRAMIENTA».)
+
+2) Claude te enseñará primero qué va a cambiar y luego lo aplica (suele tardar un par de minutos). No se tocan
+   tu perfil de estilo, tus cookies, tus videos, tus clips ni tus notas. Si habías modificado una skill o una
+   nota del producto, se conserva la tuya y la versión nueva queda en la carpeta .actualizaciones.
+
+3) Al terminar, cierra y abre Claude Code otra vez dentro de la carpeta para que cargue las novedades. Las
+   novedades de esta versión están en el archivo NOVEDADES.md del zip.

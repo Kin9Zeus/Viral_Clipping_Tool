@@ -1,0 +1,50 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.folder.startsWith("Cerebro")'
+    - '!file.folder.startsWith("Cerebro/Plantillas")'
+    - 'file.name != "Inicio"'
+properties:
+  note.tipo:
+    displayName: Tipo
+  note.estado:
+    displayName: Estado
+  note.resumen:
+    displayName: Resumen
+  note.actualizado:
+    displayName: Actualizado
+views:
+  - type: table
+    name: "Por tipo"
+    groupBy:
+      property: note.tipo
+      direction: ASC
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - estado
+      - resumen
+      - actualizado
+  - type: table
+    name: "Recientes"
+    limit: 25
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - tipo
+      - resumen
+      - file.mtime
+  - type: table
+    name: "Sin resumen"
+    filters:
+      and:
+        - 'file.folder != "Cerebro/Bandeja"'
+        - '!resumen'
+    order:
+      - file.name
+      - tipo
+      - file.folder

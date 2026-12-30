@@ -1,0 +1,18 @@
+{
+  "userIgnoreFilters": [
+    "workspace/",
+    "output/",
+    "engine/",
+    "scripts/",
+    "assets/",
+    "perfiles/",
+    ".venv/",
+    ".cache/",
+    "node_modules/"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Cerebro/Bandeja",
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": false,
+  "attachmentFolderPath": "Cerebro/Adjuntos"
+}

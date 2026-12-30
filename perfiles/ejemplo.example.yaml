@@ -1,0 +1,84 @@
+# Ejemplo de perfil de estilo (copia y renombra; o ejecuta /estilo en Claude Code para crearlo con preguntas).
+# Todas las claves son opcionales: las que faltan toman estos valores por defecto.
+version: 1
+persona:
+  name: ''
+  channel: ''
+  niche: ''
+  audience: ''
+  languages:
+  - es
+output:
+  platforms:
+  - youtube_shorts
+  - tiktok
+  clips_per_video: 5
+  clip_length:
+    min: 20
+    target: 40
+    max: 60
+  fps: 30
+selection:
+  criteria:
+    insight: 3
+    humor: 3
+    story: 3
+    emotion: 3
+    controversy: 3
+    practical_value: 3
+  hook_style: curiosity
+  avoid: []
+  output_language: auto
+  notes: ''
+captions:
+  enabled: true
+  preset: pop
+  font: null
+  size_scale: 1.0
+  uppercase: null
+  words_per_line: null
+  position: lower
+  primary_color: '#FFFFFF'
+  highlight_color: '#FFE600'
+  outline_color: '#000000'
+  animation: pop
+layout:
+  mode: auto             # auto | fill | fit_blur | stack
+  face_tracking: true
+  game_share: auto       # stack: alto del juego (auto, o 0.35–0.7)
+  game_fit: crop         # stack: crop = ventana central · full = juego entero sobre fondo difuminado
+  facecam: null          # stack: [x, y, ancho, alto] en fracciones 0–1 si no la detecta sola
+  zoom: subtle
+  trim_pauses: light
+  crop_bars: true        # quita las barras negras del video original antes de encuadrar
+  safe_fallback: true    # en auto: si el recorte pierde la cara, vuelve a la escena completa
+overlays:
+  hook_title: true
+  hook_seconds: 2.8
+  progress_bar: true
+  progress_color: '#FFE600'
+  handle: ''
+variety:                 # cada clip sale con un estilo distinto, al azar (repetible)
+  enabled: true          # false = todos los clips con captions.preset y sus colores
+  emojis: true
+  effects: true          # color, golpes de zoom, sacudidas, destellos, entradas
+  highlight: true        # resaltar con seguimiento lo que se menciona
+  sfx: true              # sonidos cortos que subrayan momentos (funciona también con enabled: false)
+  sfx_volume: 1.0        # 0.5 más suaves · 1.5 más presentes
+  seed: null             # otro número = otro reparto de estilos
+audio:
+  loudness_lufs: -14.0
+  denoise: false
+  music_file: null
+  music_volume: 0.08
+transcription:
+  model: auto
+  language: auto
+download:
+  max_height: 1080
+  cookies_from_browser: null
+publish:
+  hashtags: []
+  hashtag_count: 5
+  cta: ''
+

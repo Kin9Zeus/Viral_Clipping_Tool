@@ -1,0 +1,29 @@
+filters:
+  and:
+    - 'tipo == "video"'
+    - 'file.folder != "Cerebro/Plantillas"'
+properties:
+  note.canal:
+    displayName: Canal
+  note.duracion:
+    displayName: Duración
+  note.clips:
+    displayName: Clips
+  note.resumen:
+    displayName: Resumen
+views:
+  - type: table
+    name: "Recientes"
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - canal
+      - duracion
+      - clips
+  - type: cards
+    name: "Tarjetas"
+    order:
+      - file.name
+      - resumen

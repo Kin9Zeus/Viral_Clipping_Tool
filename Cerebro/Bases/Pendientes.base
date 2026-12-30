@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'file.folder != "Cerebro/Plantillas"'
+    - or:
+        - 'estado == "propuesta"'
+        - 'estado == "idea"'
+        - 'estado == "planificada"'
+        - 'estado == "en-curso"'
+properties:
+  note.tipo:
+    displayName: Tipo
+  note.estado:
+    displayName: Estado
+  note.resumen:
+    displayName: Resumen
+views:
+  - type: table
+    name: "Abiertos"
+    groupBy:
+      property: note.estado
+      direction: ASC
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - tipo
+      - resumen

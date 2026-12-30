@@ -1,0 +1,7 @@
+# Motor de clipping — dependencias de Python (se instalan en .venv con scripts/setup.mjs)
+yt-dlp[default]>=2026.12
+faster-whisper>=1.2
+numpy>=2.0
+PyYAML>=6.0
+opencv-python-headless>=4.10
+onnxruntime>=1.17

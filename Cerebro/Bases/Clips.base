@@ -1,0 +1,54 @@
+filters:
+  and:
+    - 'tipo == "clip"'
+    - 'file.folder != "Cerebro/Plantillas"'
+properties:
+  note.puntuacion:
+    displayName: Puntuación
+  note.gancho:
+    displayName: Gancho
+  note.estado:
+    displayName: Estado
+  note.vistas:
+    displayName: Vistas
+  note.retencion:
+    displayName: Retención
+views:
+  - type: table
+    name: "Mejores"
+    limit: 10
+    sort:
+      - property: puntuacion
+        direction: DESC
+    order:
+      - file.name
+      - puntuacion
+      - gancho
+      - estado
+  - type: table
+    name: "Por estado"
+    groupBy:
+      property: note.estado
+      direction: ASC
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - puntuacion
+      - vistas
+      - retencion
+  - type: table
+    name: "Con métricas"
+    filters:
+      and:
+        - 'if(vistas, true, false)'
+    sort:
+      - property: vistas
+        direction: DESC
+    order:
+      - file.name
+      - puntuacion
+      - vistas
+      - likes
+      - retencion

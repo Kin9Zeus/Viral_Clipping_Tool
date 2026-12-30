@@ -1,0 +1,234 @@
+{
+  "nodes": [
+    {
+      "id": "c0den01000000000",
+      "type": "file",
+      "x": -140,
+      "y": -60,
+      "width": 280,
+      "height": 120,
+      "file": "Cerebro/Inicio.md",
+      "color": "6"
+    },
+    {
+      "id": "c0den02000000000",
+      "type": "file",
+      "x": -520,
+      "y": -60,
+      "width": 280,
+      "height": 120,
+      "file": "Cerebro/Estado actual.md",
+      "color": "3"
+    },
+    {
+      "id": "c0den03000000000",
+      "type": "file",
+      "x": 240,
+      "y": -60,
+      "width": 300,
+      "height": 120,
+      "file": "Cerebro/Clipping Editing Automation Tool.md",
+      "color": "3"
+    },
+    {
+      "id": "c0den04000000000",
+      "type": "file",
+      "x": 640,
+      "y": -60,
+      "width": 280,
+      "height": 120,
+      "file": "Cerebro/Pipeline de clipping.md",
+      "color": "4"
+    },
+    {
+      "id": "c0den05000000000",
+      "type": "text",
+      "x": -520,
+      "y": 200,
+      "width": 240,
+      "height": 120,
+      "text": "## Decisiones\nQué se decidió y por qué.\n`Cerebro/Decisiones/`",
+      "color": "6"
+    },
+    {
+      "id": "c0den06000000000",
+      "type": "text",
+      "x": -240,
+      "y": 200,
+      "width": 240,
+      "height": 120,
+      "text": "## Funcionalidades\nPiezas y su estado.\n`Cerebro/Funcionalidades/`",
+      "color": "3"
+    },
+    {
+      "id": "c0den07000000000",
+      "type": "text",
+      "x": 40,
+      "y": 200,
+      "width": 240,
+      "height": 120,
+      "text": "## Conocimiento\nLecciones y medidas.\n`Cerebro/Conocimiento/`",
+      "color": "4"
+    },
+    {
+      "id": "c0den08000000000",
+      "type": "text",
+      "x": 320,
+      "y": 200,
+      "width": 240,
+      "height": 120,
+      "text": "## Referencias\nMaterial externo resumido.\n`Cerebro/Referencias/`"
+    },
+    {
+      "id": "c0den09000000000",
+      "type": "text",
+      "x": -100,
+      "y": -300,
+      "width": 240,
+      "height": 120,
+      "text": "## Sesiones\nBitácora por sesión.\n`Cerebro/Sesiones/`",
+      "color": "5"
+    },
+    {
+      "id": "c0den10000000000",
+      "type": "text",
+      "x": 320,
+      "y": -300,
+      "width": 240,
+      "height": 120,
+      "text": "## Bandeja\nTus notas. Claude lee, no modifica.\n`Cerebro/Bandeja/`",
+      "color": "2"
+    },
+    {
+      "id": "c0den11000000000",
+      "type": "text",
+      "x": 640,
+      "y": 200,
+      "width": 260,
+      "height": 130,
+      "text": "## Perfiles\nEstilo de cada persona (espejo del YAML en `perfiles/`).\n`Cerebro/Perfiles/`",
+      "color": "1"
+    },
+    {
+      "id": "c0den12000000000",
+      "type": "text",
+      "x": 960,
+      "y": 200,
+      "width": 300,
+      "height": 130,
+      "text": "## Videos y Clips\nSe crean solos en cada render; aquí van las métricas.\n`Cerebro/Videos/` · `Cerebro/Clips/`",
+      "color": "1"
+    },
+    {
+      "id": "c0den13000000000",
+      "type": "text",
+      "x": 960,
+      "y": -60,
+      "width": 260,
+      "height": 120,
+      "text": "**/estilo** → perfil\n**/clip <url>** → clips\n**/clip-aprender** → métricas",
+      "color": "5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0de000000000001",
+      "fromNode": "c0den01000000000",
+      "fromSide": "left",
+      "toNode": "c0den02000000000",
+      "toSide": "right",
+      "label": "foco actual"
+    },
+    {
+      "id": "e0de000000000002",
+      "fromNode": "c0den01000000000",
+      "fromSide": "right",
+      "toNode": "c0den03000000000",
+      "toSide": "left",
+      "label": "ficha"
+    },
+    {
+      "id": "e0de000000000003",
+      "fromNode": "c0den03000000000",
+      "fromSide": "right",
+      "toNode": "c0den04000000000",
+      "toSide": "left",
+      "label": "flujo"
+    },
+    {
+      "id": "e0de000000000004",
+      "fromNode": "c0den03000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den05000000000",
+      "toSide": "top"
+    },
+    {
+      "id": "e0de000000000005",
+      "fromNode": "c0den03000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den06000000000",
+      "toSide": "top"
+    },
+    {
+      "id": "e0de000000000006",
+      "fromNode": "c0den03000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den07000000000",
+      "toSide": "top"
+    },
+    {
+      "id": "e0de000000000007",
+      "fromNode": "c0den03000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den08000000000",
+      "toSide": "top"
+    },
+    {
+      "id": "e0de000000000008",
+      "fromNode": "c0den01000000000",
+      "fromSide": "top",
+      "toNode": "c0den09000000000",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e0de000000000009",
+      "fromNode": "c0den09000000000",
+      "fromSide": "left",
+      "toNode": "c0den02000000000",
+      "toSide": "top",
+      "label": "cierra y reescribe"
+    },
+    {
+      "id": "e0de000000000010",
+      "fromNode": "c0den10000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den03000000000",
+      "toSide": "top",
+      "label": "se tría"
+    },
+    {
+      "id": "e0de000000000011",
+      "fromNode": "c0den04000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den11000000000",
+      "toSide": "top",
+      "label": "lee"
+    },
+    {
+      "id": "e0de000000000012",
+      "fromNode": "c0den04000000000",
+      "fromSide": "bottom",
+      "toNode": "c0den12000000000",
+      "toSide": "top",
+      "label": "escribe"
+    },
+    {
+      "id": "e0de000000000013",
+      "fromNode": "c0den13000000000",
+      "fromSide": "left",
+      "toNode": "c0den04000000000",
+      "toSide": "right",
+      "label": "invoca"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'tipo == "funcionalidad"'
+    - 'file.folder != "Cerebro/Plantillas"'
+properties:
+  note.estado:
+    displayName: Estado
+  note.resumen:
+    displayName: Resumen
+views:
+  - type: table
+    name: "Por estado"
+    groupBy:
+      property: note.estado
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - resumen
+      - actualizado
+  - type: cards
+    name: "Tarjetas"
+    order:
+      - file.name
+      - estado
+      - resumen

@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'tipo == "sesion"'
+    - 'file.folder != "Cerebro/Plantillas"'
+properties:
+  note.fecha:
+    displayName: Fecha
+  note.resumen:
+    displayName: Resumen
+views:
+  - type: table
+    name: "Recientes"
+    limit: 10
+    sort:
+      - property: fecha
+        direction: DESC
+    order:
+      - file.name
+      - resumen
+  - type: table
+    name: "Todas"
+    sort:
+      - property: fecha
+        direction: DESC
+    order:
+      - fecha
+      - file.name
+      - resumen
