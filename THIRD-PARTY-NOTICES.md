@@ -8,8 +8,8 @@ The Devleck license does not cover these components; each keeps its own.
 | --- | --- | --- |
 | Anton, Archivo Black, Bangers, Bebas Neue, Lilita One, Poppins, Righteous, Rubik Mono One, Russo One, Titan One (google/fonts) | SIL Open Font License 1.1 | `assets/fonts/OFL-*.txt` |
 | Luckiest Guy, Permanent Marker (google/fonts) | Apache License 2.0 | `assets/fonts/LICENSE-*.txt` |
-| Noto Emoji images (googlefonts/noto-emoji) | Apache License 2.0 | `assets/emoji/LICENSE-noto-emoji-images.txt` |
-| Noto Emoji font license, as distributed upstream | SIL Open Font License 1.1 | `assets/emoji/LICENSE-noto-emoji.txt` |
+| Noto Emoji images (googlefonts/noto-emoji) | Apache License 2.0, as stated in the upstream README | `assets/emoji/LICENSE-noto-emoji-images.txt` |
+| The upstream repository's top-level license file, kept for completeness | SIL Open Font License 1.1 | `assets/emoji/LICENSE-noto-emoji.txt` |
 
 ## Downloaded during setup (not redistributed here)
 
