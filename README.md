@@ -28,7 +28,7 @@ It runs inside [Claude Code](https://claude.com/claude-code): **Claude picks the
 
 ## What it does
 
-| | |
+| Feature | What you get |
 | --- | --- |
 | 🎯 **Finds the moments** | Scores windows using YouTube's "most replayed" heatmap (when available), audio energy, speech rate, hook strength and sentence endings. Claude then reads the transcript and chooses. |
 | 🎥 **Frames them** | Face tracking with a virtual camera, active-speaker detection when several people share the shot, and a blurred full-scene fallback when it is not sure. |

@@ -25,7 +25,7 @@ Funciona dentro de [Claude Code](https://claude.com/claude-code): **Claude elige
 
 ## Qué hace
 
-| | |
+| Función | Qué obtienes |
 | --- | --- |
 | 🎯 **Encuentra los momentos** | Puntúa ventanas con el mapa de «más reproducido» de YouTube (si existe), energía del audio, ritmo de habla, fuerza del gancho y cierre de frase. Después Claude lee la transcripción y elige. |
 | 🎥 **Encuadra** | Seguimiento de caras con cámara virtual, detección de quién habla cuando hay varias personas y escena completa sobre fondo desenfocado cuando no está seguro. |
